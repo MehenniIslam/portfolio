@@ -10,6 +10,7 @@ const titles: Record<string, string> = {
   "/a-propos": "À propos — Islam Mehenni",
   "/competences": "Compétences — Islam Mehenni",
   "/contact": "Contact — Islam Mehenni",
+  "/mentions-legales": "Mentions légales — Islam Mehenni",
 };
 
 /** Rideau violet puis rouge qui se lève à chaque changement de page. */

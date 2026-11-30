@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
+import { site } from "@/data/site";
 import { Reveal, SplitText } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
-import { projects } from "@/data/projects";
+import { imageClasses, projects } from "@/data/projects";
 
 /* ---------- Mot qui change ---------- */
 
@@ -50,9 +51,9 @@ const RotatingBadge = () => (
 /* ---------- Compteurs ---------- */
 
 const stats = [
-  { value: "04", label: "Projets en ligne" },
+  { value: String(projects.length).padStart(2, "0"), label: "Projets sur GitHub" },
   { value: "04", label: "Langues parlées" },
-  { value: "01", label: "Titre de lauréat" },
+  { value: "2ᵉ", label: "Coupe NSI de la Marne" },
   { value: "00", label: "Abandon", red: true },
 ];
 
@@ -61,7 +62,7 @@ const stats = [
 const services = [
   {
     title: "Développement",
-    text: "Des applis et des sites solides, du back au front. Python, PHP, SQL, HTML/CSS.",
+    text: "Web, C++ et mobile : des applis solides, du back au front. Python, PHP, SQL, Symfony, React, SwiftUI.",
   },
   {
     title: "Design d'interface",
@@ -139,9 +140,14 @@ export default function Home() {
           </p>
         </Reveal>
         <Reveal delay={200} className="mt-12">
-          <Link to="/a-propos" className="btn btn-outline">
-            En savoir plus <ArrowUpRight className="h-5 w-5" />
-          </Link>
+          <div className="flex flex-wrap gap-4">
+            <Link to="/a-propos" className="btn btn-outline">
+              En savoir plus <ArrowUpRight className="h-5 w-5" />
+            </Link>
+            <a href={site.cvFr} download className="btn btn-violet">
+              <Download className="h-5 w-5" /> Mon CV
+            </a>
+          </div>
         </Reveal>
       </section>
 
@@ -199,9 +205,14 @@ export default function Home() {
                     alt={`Aperçu du projet ${p.title}`}
                     loading="lazy"
                     className={`h-full w-full transition-transform duration-700 [transition-timing-function:cubic-bezier(0.2,0.9,0.1,1)] group-hover:scale-105 ${
-                      p.contain ? "object-contain bg-white p-10 [image-rendering:pixelated]" : "object-cover"
+                      imageClasses(p)
                     }`}
                   />
+                  {p.status && (
+                    <span className="absolute right-4 top-4 rounded-full bg-violet px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-ink">
+                      ● {p.status}
+                    </span>
+                  )}
                   {p.award && (
                     <span className="absolute left-4 top-4 rounded-full bg-red px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white">
                       ★ {p.award}

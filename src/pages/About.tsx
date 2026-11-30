@@ -8,7 +8,7 @@ import { FootBall, VolleyBall } from "@/components/Balls";
 const passions = [
   {
     title: "Football",
-    text: "Finisseur, el Nueve : je suis là pour conclure les actions et mettre le ballon au fond.",
+    text: "Finisseur, el Nueve, au FC Tinqueux : je suis là pour conclure les actions et mettre le ballon au fond.",
     icon: <FootBall className="h-8 w-8" />,
   },
   {
@@ -52,11 +52,17 @@ export default function About() {
           <Reveal delay={100}>
             <p className="mt-10 max-w-xl text-lg text-muted-foreground">
               Du code propre, des interfaces soignées, des animations qui donnent envie de scroller. Mon jeu{" "}
-              <strong className="text-foreground">Bubble Survivor</strong> a été récompensé par le titre de{" "}
-              <strong className="text-red">Lauréat de la Marne</strong>, et ce n'est que le début.
+              <strong className="text-foreground">Bubble Survivor</strong> a décroché la{" "}
+              <strong className="text-red">2ᵉ place à la Coupe NSI de la Marne</strong>, et ce n'est que le début.
             </p>
           </Reveal>
           <Reveal delay={200}>
+            <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+              Je me spécialise en <strong className="text-foreground">développement web et C++</strong>, avec une
+              vraie envie d'aller vers la <strong className="text-violet">cybersécurité</strong>.
+            </p>
+          </Reveal>
+          <Reveal delay={250}>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
               Ma devise vient du sport : <strong className="text-foreground">never give up</strong>. Un bug, un
               match serré ou une dernière série, c'est le même mental.

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUp, ArrowUpRight, Github } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { navLinks, site } from "@/data/site";
 
@@ -30,9 +30,14 @@ export const Footer = () => {
       <div className="container grid gap-10 border-t border-border py-10 md:grid-cols-3 md:items-center">
         <div className="flex items-center gap-4">
           <Logo className="h-10" />
-          <p className="text-sm text-muted-foreground">
-            © {year} {site.name}
-          </p>
+          <div className="text-sm text-muted-foreground">
+            <p>
+              © {year} {site.name}
+            </p>
+            <Link to="/mentions-legales" className="link-underline hover:text-foreground">
+              Mentions légales
+            </Link>
+          </div>
         </div>
 
         <nav className="flex flex-wrap gap-x-6 gap-y-2 md:justify-center" aria-label="Pied de page">
@@ -43,7 +48,7 @@ export const Footer = () => {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 md:justify-end">
+        <div className="flex flex-wrap items-center gap-3 md:justify-end">
           <a
             href={site.github}
             target="_blank"
@@ -51,6 +56,14 @@ export const Footer = () => {
             className="flex h-11 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold transition-colors hover:border-violet hover:text-violet"
           >
             <Github className="h-4 w-4" /> GitHub
+          </a>
+          <a
+            href={site.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-11 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold transition-colors hover:border-violet hover:text-violet"
+          >
+            <Linkedin className="h-4 w-4" /> LinkedIn
           </a>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

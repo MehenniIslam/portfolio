@@ -1,7 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 import { Reveal, SplitText } from "@/components/Reveal";
-import { projects } from "@/data/projects";
+import { imageBgClass, projects } from "@/data/projects";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -47,9 +47,9 @@ export default function ProjectDetail() {
             <p className="font-semibold">{project.tags.join(" · ")}</p>
           </div>
           <div>
-            <p className="label mb-2">{project.award ? "Distinction" : "Code"}</p>
-            <p className={`font-semibold ${project.award ? "text-red" : ""}`}>
-              {project.award ? `★ ${project.award}` : "Disponible sur GitHub"}
+            <p className="label mb-2">{project.award ? "Distinction" : project.status ? "Statut" : "Code"}</p>
+            <p className={`font-semibold ${project.award ? "text-red" : project.status ? "text-violet" : ""}`}>
+              {project.award ? `★ ${project.award}` : project.status ? `● ${project.status}` : "Disponible sur GitHub"}
             </p>
           </div>
         </div>
@@ -58,7 +58,7 @@ export default function ProjectDetail() {
       {/* Visuel */}
       <section className="container py-14 md:py-20">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-white">
+          <div className={`relative overflow-hidden rounded-3xl ${imageBgClass(project)}`}>
             <img
               src={project.image}
               alt={`Visuel du projet ${project.title}`}
@@ -68,6 +68,22 @@ export default function ProjectDetail() {
             />
           </div>
         </Reveal>
+        {project.video && (
+          <Reveal className="mt-8">
+            <p className="label mb-4">
+              <span className="text-red">●</span> Démo vidéo
+            </p>
+            <video
+              src={project.video}
+              controls
+              playsInline
+              preload="metadata"
+              className="mx-auto max-h-[80vh] rounded-3xl border border-border bg-black"
+            >
+              Ton navigateur ne peut pas lire cette vidéo.
+            </video>
+          </Reveal>
+        )}
       </section>
 
       {/* Description */}

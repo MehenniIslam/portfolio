@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { ArrowUpRight, Github, Loader2 } from "lucide-react";
+import { ArrowUpRight, Download, Github, Linkedin, Loader2 } from "lucide-react";
 import emailjs from "emailjs-com";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/PageHeader";
@@ -44,15 +44,44 @@ export default function Contact() {
             <p className="font-display text-2xl font-bold">Stage · Alternance · Projets en équipe</p>
           </div>
           <div>
-            <p className="label mb-3">Code</p>
+            <p className="label mb-3">Email</p>
             <a
-              href={site.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-underline inline-flex items-center gap-2 font-display text-2xl font-bold hover:text-violet"
+              href={`mailto:${site.email}`}
+              className="link-underline break-all font-display text-lg md:text-xl font-bold hover:text-violet"
             >
-              <Github className="h-5 w-5" /> MehenniIslam
+              {site.email}
             </a>
+          </div>
+          <div>
+            <p className="label mb-3">Téléphone</p>
+            <a href={site.phoneHref} className="link-underline font-display text-2xl font-bold hover:text-violet">
+              {site.phone}
+            </a>
+          </div>
+          <div>
+            <p className="label mb-3">Infos</p>
+            <p className="font-display text-xl font-bold">
+              {site.location} · {site.license}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className="btn btn-outline !px-5 !py-3 !text-sm">
+              <Github className="h-4 w-4" /> GitHub
+            </a>
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-outline !px-5 !py-3 !text-sm">
+              <Linkedin className="h-4 w-4" /> LinkedIn
+            </a>
+          </div>
+          <div>
+            <p className="label mb-3">Mon CV</p>
+            <div className="flex flex-wrap gap-3">
+              <a href={site.cvFr} download className="btn btn-violet !px-5 !py-3 !text-sm">
+                <Download className="h-4 w-4" /> CV français
+              </a>
+              <a href={site.cvEn} download className="btn btn-outline !px-5 !py-3 !text-sm">
+                <Download className="h-4 w-4" /> CV English
+              </a>
+            </div>
           </div>
           <div className="flex items-center gap-3">
             <span className="h-2.5 w-2.5 rounded-full bg-red animate-pulse-ring" />

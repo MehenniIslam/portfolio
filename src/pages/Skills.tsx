@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
-import { languages, programming, type Skill } from "@/data/site";
+import { frameworks, languages, programming, softSkills, tools, type Skill } from "@/data/site";
 
 /** Ligne de compétence : nom, pourcentage qui monte, barre fine. */
 const SkillRow = ({ skill, index, color }: { skill: Skill; index: number; color: "violet" | "red" }) => {
@@ -47,7 +47,7 @@ const SkillRow = ({ skill, index, color }: { skill: Skill; index: number; color:
             {skill.label}
           </span>
         </span>
-        <span className="font-mono text-xl md:text-2xl tabular-nums">{value}%</span>
+        <span className="font-mono text-xl md:text-2xl tabular-nums">{skill.level ?? `${value}%`}</span>
       </div>
       <div
         className="mt-4 h-1 w-full bg-muted"
@@ -69,11 +69,6 @@ const SkillRow = ({ skill, index, color }: { skill: Skill; index: number; color:
   );
 };
 
-const soft = [
-  { title: "Persévérance", text: "Je ne lâche pas un problème avant de l'avoir résolu." },
-  { title: "Esprit d'équipe", text: "Le sport collectif m'a appris à jouer pour les autres." },
-  { title: "Créativité", text: "Design et animation : je cherche toujours le petit détail en plus." },
-];
 
 export default function Skills() {
   return (
@@ -109,6 +104,29 @@ export default function Skills() {
         </div>
       </section>
 
+      <section className="container grid gap-16 pb-24 md:pb-32 lg:grid-cols-2 lg:gap-24">
+        {[
+          { title: "Frameworks", items: frameworks, dot: "text-violet" },
+          { title: "Outils & logiciels", items: tools, dot: "text-red" },
+        ].map((group, g) => (
+          <Reveal key={group.title} delay={g * 100}>
+            <p className="label mb-6">
+              <span className={group.dot}>●</span> {group.title}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {group.items.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-border px-5 py-2.5 font-display text-lg font-bold transition-colors hover:border-violet hover:bg-violet hover:text-ink"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        ))}
+      </section>
+
       <section className="container pb-24 md:pb-32">
         <Reveal>
           <p className="label mb-6">
@@ -118,8 +136,8 @@ export default function Skills() {
             Hors <span className="text-violet">code</span>
           </h2>
         </Reveal>
-        <div className="grid gap-5 md:grid-cols-3">
-          {soft.map((s, i) => (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {softSkills.map((s, i) => (
             <Reveal key={s.title} delay={i * 100}>
               <div className="group h-full rounded-3xl border border-border bg-card p-6 sm:p-8 transition-colors duration-500 hover:border-violet">
                 <p className="font-mono text-sm text-red">0{i + 1}</p>

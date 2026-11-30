@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
-import { projects } from "@/data/projects";
+import { imageBgClass, imageClasses, projects } from "@/data/projects";
 
 /** Aperçu flottant qui suit la souris au survol d'une ligne (desktop). */
 const HoverPreview = ({ index }: { index: number | null }) => {
@@ -44,7 +44,7 @@ const HoverPreview = ({ index }: { index: number | null }) => {
             src={p.image}
             alt=""
             className={`absolute inset-0 h-full w-full transition-opacity duration-300 ${
-              p.contain ? "object-contain p-6 [image-rendering:pixelated]" : "object-cover"
+              imageClasses(p)
             } ${index === i ? "opacity-100" : "opacity-0"}`}
           />
         ))}
@@ -90,18 +90,19 @@ export default function Projects() {
                 <span className="text-muted-foreground">
                   {p.category}
                   {p.award && <span className="ml-2 text-red">★</span>}
+                  {p.status && <span className="ml-2 text-violet">● {p.status}</span>}
                 </span>
                 <span className="grid h-12 w-12 place-items-center justify-self-end rounded-full border border-border transition-all duration-500 group-hover:rotate-45 group-hover:border-red group-hover:bg-red group-hover:text-white">
                   <ArrowUpRight className="h-5 w-5" />
                 </span>
 
                 {/* Image visible sur mobile (pas de survol) */}
-                <span className="col-span-2 mt-2 block aspect-video overflow-hidden rounded-xl bg-white lg:hidden">
+                <span className={`col-span-2 mt-2 block aspect-video overflow-hidden rounded-xl lg:hidden ${imageBgClass(p)}`}>
                   <img
                     src={p.image}
                     alt=""
                     loading="lazy"
-                    className={`h-full w-full ${p.contain ? "object-contain p-6 [image-rendering:pixelated]" : "object-cover"}`}
+                    className={`h-full w-full ${imageClasses(p)}`}
                   />
                 </span>
               </Link>
