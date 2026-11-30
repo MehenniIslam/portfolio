@@ -2,144 +2,237 @@
 @tailwind components;
 @tailwind utilities;
 
-/* VARIABLES */
+/* ============================================================
+   THEME — noir profond, violet électrique, rouge vif.
+   Couleurs pleines uniquement.
+   ============================================================ */
 
-:root {
-    --background: 0 0% 100%;
-    --foreground: 220 15% 20%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-    --skill-bar-bg: 210 40% 96%;
-    --skill-bar-fill: 217 91% 60%;
+@layer base {
+  :root {
+    --ink: 240 6% 4%;
+    --violet: 258 90% 66%;
+    --red: 352 85% 55%;
+
+    --background: 240 6% 4%;
+    --foreground: 0 0% 96%;
+
+    --card: 240 5% 7%;
+    --card-foreground: 0 0% 96%;
+    --popover: 240 5% 7%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: var(--violet);
+    --primary-foreground: var(--ink);
+    --secondary: var(--red);
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 4% 12%;
+    --muted-foreground: 240 5% 62%;
+    --accent: 240 4% 14%;
+    --accent-foreground: 0 0% 96%;
+
+    --destructive: var(--red);
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+    --ring: var(--violet);
+
+    --radius: 0.75rem;
+
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    overflow-x: hidden;
+  }
+
+  /* Filet de sécurité : rien ne doit élargir la page sur mobile */
+  main,
+  footer {
+    overflow-x: clip;
+  }
+  h1, h2, h3, p {
+    overflow-wrap: break-word;
+  }
+
+  ::selection {
+    background: hsl(var(--violet));
+    color: hsl(var(--ink));
+  }
+
+  /* Curseur custom : on masque le curseur natif seulement sur desktop */
+  @media (hover: hover) and (pointer: fine) {
+    html.has-cursor,
+    html.has-cursor a,
+    html.has-cursor button {
+      cursor: none;
+    }
+  }
 }
 
-.dark {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
-    --skill-bar-bg: 217 33% 20%;
-    --skill-bar-fill: 217 91% 60%;
-}
+/* ============================================================
+   COMPOSANTS
+   ============================================================ */
 
+@layer components {
+  /* Petit label en mono : (01) — Projets */
+  .label {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground;
+  }
 
-/* BASE */
+  /* Gros titres */
+  .display-xl {
+    @apply font-display font-extrabold uppercase leading-[0.85] tracking-[-0.04em];
+    font-size: clamp(2.5rem, 10.5vw, 11rem);
+  }
+  .display-lg {
+    @apply font-display font-extrabold uppercase leading-[0.9] tracking-[-0.03em];
+    font-size: clamp(2.25rem, 7.5vw, 7rem);
+  }
+  .display-md {
+    @apply font-display font-bold leading-[1] tracking-[-0.02em];
+    font-size: clamp(2rem, 5vw, 4rem);
+  }
 
-body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
-    font-family: 'Inter', sans-serif;
-}
+  /* Texte en contour */
+  .text-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1.5px hsl(var(--foreground));
+  }
+  .text-stroke-violet {
+    color: transparent;
+    -webkit-text-stroke: 1.5px hsl(var(--violet));
+  }
 
-
-/* HERO */
-
-.hero {
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background: linear-gradient( 135deg, hsl(270 70% 60%), hsl(290 60% 45%));
-    color: white;
-}
-
-.hero h1 {
-    font-size: 3rem;
-    font-weight: 800;
-    margin-bottom: 0.5rem;
-}
-
-.hero p {
-    font-size: 1.5rem;
-}
-
-
-/* COMPETENCES */
-
-.competence-section {
-    padding: 5rem 1rem;
-}
-
-.skill {
-    margin-bottom: 1.5rem;
-}
-
-.skill .bar {
-    width: 100%;
-    height: 1.25rem;
-    background-color: hsl(var(--skill-bar-bg));
-    border-radius: 9999px;
+  /* Masque pour animer des lettres qui montent */
+  .mask {
+    display: inline-block;
     overflow: hidden;
-}
+    vertical-align: top;
+    padding-bottom: 0.04em;
+  }
 
-.skill .slime {
-    height: 100%;
-    width: 0;
-    background-color: hsl(var(--skill-bar-fill));
-    border-radius: 9999px;
-    transition: width 1.5s ease-in-out;
-}
+  /* Lien souligné animé */
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    transition: background-size 0.4s cubic-bezier(0.2, 0.9, 0.1, 1);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
 
+  /* Boutons */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full px-7 py-4 font-display text-base font-bold uppercase tracking-wider;
+    isolation: isolate;
+    transition: color 0.4s ease;
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transform: translateY(101%);
+    transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .btn:hover::before {
+    transform: translateY(0);
+  }
+  .btn:focus-visible {
+    outline: 2px solid hsl(var(--violet));
+    outline-offset: 4px;
+  }
 
-/* CONTACT */
+  .btn-violet {
+    background: hsl(var(--violet));
+    color: hsl(var(--ink));
+  }
+  .btn-violet::before {
+    background: hsl(var(--red));
+  }
+  .btn-violet:hover {
+    color: #fff;
+  }
 
-.contact-section {
-    padding: 5rem 1rem;
-    max-width: 600px;
-    margin: auto;
-}
-
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.input-group {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    border: 1px solid hsl(var(--skill-bar-bg));
-    padding: 0.5rem;
-    border-radius: 0.5rem;
-    background-color: hsl(var(--background));
-}
-
-.input-group input,
-.input-group textarea {
-    width: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
+  .btn-outline {
+    box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.3);
     color: hsl(var(--foreground));
+  }
+  .btn-outline::before {
+    background: hsl(var(--foreground));
+  }
+  .btn-outline:hover {
+    color: hsl(var(--ink));
+  }
+
+  /* Champs de formulaire : simple ligne */
+  .field {
+    @apply w-full bg-transparent py-4 text-xl md:text-2xl font-display font-semibold placeholder:text-muted-foreground/50;
+    border-bottom: 1px solid hsl(var(--foreground) / 0.2);
+    transition: border-color 0.3s ease;
+  }
+  .field:focus {
+    outline: none;
+    border-color: hsl(var(--violet));
+  }
+
+  /* Carte qui se retourne */
+  .flip-inner {
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+  .flip-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+  .flip-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
 }
 
-.contact-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
-    background-color: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
-    font-weight: bold;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    transition: background 0.3s;
+/* Grain de pellicule par-dessus tout le site */
+.grain {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(4) infinite;
 }
 
-.contact-button:hover {
-    background-color: hsl(261, 99%, 36%);
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -2%); }
+  100% { transform: translate(0, 0); }
 }
 
+/* ============================================================
+   ACCESSIBILITÉ : moins d'animations si demandé
+   ============================================================ */
 
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-    .hero h1 {
-        font-size: 2rem;
-    }
-    .hero p {
-        font-size: 1rem;
-    }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
